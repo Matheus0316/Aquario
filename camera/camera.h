@@ -1,7 +1,7 @@
 #ifndef CAMERA_H
 #define CAMERA_H
 
-#include "estado.h"
+#include "estado/estado.h"
 
 /* Configura a viewport e a projeção perspectiva (gluPerspective) */
 void camera_redimensionar(int w, int h);

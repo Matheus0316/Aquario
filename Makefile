@@ -1,9 +1,18 @@
 CC = gcc
-CFLAGS = -Wall -Wextra -std=c99 -O2
+CFLAGS = -Wall -Wextra -std=c99 -O2 -I.
 LIBS = -lGL -lGLU -lglut -lm
 
 TARGET = aquario
-SRCS = main.c camera.c luz.c textura.c curvas.c peixe.c cenario.c hud.c
+SRCS = main.c \
+       app/app.c \
+       camera/camera.c \
+       luz/luz.c \
+       textura/textura.c \
+       curvas/curvas.c \
+       peixe/peixe.c \
+       cenario/cenario.c \
+       hud/hud.c
+
 OBJS = $(SRCS:.c=.o)
 
 all: $(TARGET)
