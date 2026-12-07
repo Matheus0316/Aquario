@@ -110,16 +110,17 @@ static void atualizar_jogo(void) {
     }
 }
 
-/* Desenha um quadro completo na ordem: cenário, objetos, HUD e troca de buffers. */
+/* Desenha cenário e objetos opacos antes das bolhas transparentes e do HUD. */
 static void display(void) {
     /* Limpa o quadro anterior antes de desenhar o novo. */
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
     camera_aplicar(&estado);
     luz_atualizar(&estado);
-    cenario_desenhar(&estado);
+    cenario_desenhar();
     curvas_desenhar_algas(&estado);
     peixe_desenhar(&estado);
+    cenario_desenhar_bolhas(&estado);
     hud_desenhar(&estado);
 
     /* Exibe o buffer traseiro já desenhado sem mostrar a montagem do quadro. */

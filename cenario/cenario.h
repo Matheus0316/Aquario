@@ -3,7 +3,10 @@
 
 #include "estado/estado.h"
 
-/* Desenha piso de areia, paredes e superfície d'água, pedras, bolhas e moldura. */
-void cenario_desenhar(const EstadoAquario *e);
+/* Desenha piso de areia, paredes e superfície d'água, pedras e moldura. */
+void cenario_desenhar(void);
+
+/* Desenha as bolhas translúcidas depois dos elementos opacos da cena. */
+void cenario_desenhar_bolhas(const EstadoAquario *e);
 
 #endif /* CENARIO_H */

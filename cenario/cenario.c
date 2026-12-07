@@ -65,7 +65,7 @@ static void bolhas_desenhar(float tempo) {
 }
 
 /* Monta o cenário 3D e aplica uma textura diferente ao piso e às paredes. */
-void cenario_desenhar(const EstadoAquario *e) {
+void cenario_desenhar(void) {
     /* Dimensões do aquário (Meio-tamanho: X [-10, 10], Y [-5, 5], Z [-6, 6]) */
     const float x_max = 10.0f;
     const float y_max =  5.0f;
@@ -156,9 +156,6 @@ void cenario_desenhar(const EstadoAquario *e) {
     glutSolidSphere(1.0, 16, 16);
     glPopMatrix();
 
-    /* Bolhas pequenas e translúcidas que sobem continuamente pelo aquário. */
-    bolhas_desenhar(e->tempo_agua);
-
     /* --- 3. Estrutura do vidro: linhas que delimitam as arestas do tanque --- */
     glPushAttrib(GL_LIGHTING_BIT | GL_LINE_BIT);
     glDisable(GL_LIGHTING);
@@ -186,4 +183,9 @@ void cenario_desenhar(const EstadoAquario *e) {
     glEnd();
 
     glPopAttrib();
+}
+
+/* Desenha as bolhas depois dos objetos opacos para compor a transparência corretamente. */
+void cenario_desenhar_bolhas(const EstadoAquario *e) {
+    bolhas_desenhar(e->tempo_agua);
 }
