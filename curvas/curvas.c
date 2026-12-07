@@ -2,7 +2,9 @@
 #include <GL/glut.h>
 #include <math.h>
 
-/* Função auxiliar para renderizar uma única folha de alga via Bézier cúbica */
+/* Geração procedural das hastes de alga por curvas cúbicas de Bézier. */
+
+/* Calcula os quatro pontos de controle e desenha uma haste oscilante. */
 static void desenhar_haste_alga(float base_x, float base_z, float altura, float oscilacao) {
     GLfloat pontos_controle[4][3];
 
@@ -30,7 +32,7 @@ static void desenhar_haste_alga(float base_x, float base_z, float altura, float 
     glMap1f(GL_MAP1_VERTEX_3, 0.0f, 1.0f, 3, 4, &pontos_controle[0][0]);
     glEnable(GL_MAP1_VERTEX_3);
 
-    /* Avalia a curva gerando uma fita de linhas (GL_LINE_STRIP) */
+    /* Amostra u de 0 a 1 para aproximar a curva com segmentos de linha. */
     glBegin(GL_LINE_STRIP);
     int segmentos = 26;
     for (int i = 0; i <= segmentos; i++) {
@@ -39,15 +41,18 @@ static void desenhar_haste_alga(float base_x, float base_z, float altura, float 
     }
     glEnd();
 
+    /* Desativa o avaliador para não interferir em outros desenhos. */
     glDisable(GL_MAP1_VERTEX_3);
 }
 
+/* Distribui as algas pelo tanque e varia fase/cor para evitar movimento uniforme. */
 void curvas_desenhar_algas(const EstadoAquario *e) {
+    /* Guarda iluminação e largura de linha antes de desenhar as hastes. */
     glPushAttrib(GL_ENABLE_BIT | GL_LINE_BIT);
     glDisable(GL_LIGHTING);
     glLineWidth(3.0f);
 
-    /* Floresta de algas marinhas expandida e distribuída pelo chão do aquário */
+    /* Cada linha contém X, Z e altura da base de uma alga no piso. */
     static const float bases[][3] = {
         /* Canto Traseiro Esquerdo */
         { -8.2f, -4.2f, 6.2f },
@@ -106,5 +111,6 @@ void curvas_desenhar_algas(const EstadoAquario *e) {
         desenhar_haste_alga(base_x, base_z, altura, oscilacao);
     }
 
+    /* Restaura o estado gráfico para os elementos desenhados em seguida. */
     glPopAttrib();
 }

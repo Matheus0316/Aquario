@@ -5,6 +5,7 @@
 
 #define PI 3.14159265358979323846f
 
+/* Ajusta viewport e projeção perspectiva para as dimensões atuais da janela. */
 void camera_redimensionar(int w, int h) {
     if (h == 0) h = 1;
     glViewport(0, 0, w, h);
@@ -20,6 +21,7 @@ void camera_redimensionar(int w, int h) {
     glMatrixMode(GL_MODELVIEW);
 }
 
+/* Posiciona a câmera em órbita ao redor da origem e olha para o centro do tanque. */
 void camera_aplicar(const EstadoAquario *e) {
     glMatrixMode(GL_MODELVIEW);
     glLoadIdentity();

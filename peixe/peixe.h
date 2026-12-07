@@ -3,7 +3,7 @@
 
 #include "estado/estado.h"
 
-/* Renderiza o peixe articulado e todas as partículas de ração caindo ou no fundo */
+/* Renderiza as rações ativas, o peixe controlável e os dois peixes autônomos. */
 void peixe_desenhar(const EstadoAquario *e);
 
 #endif /* PEIXE_H */

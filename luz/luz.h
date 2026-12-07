@@ -3,7 +3,7 @@
 
 #include "estado/estado.h"
 
-/* Inicializa os parâmetros de iluminação Phong/Blinn-Phong com especularidade rica */
+/* Configura luz ambiente, difusa e especular, além do holofote. */
 void luz_inicializar(void);
 
 /* Atualiza a posição das fontes de luz e estado do holofote */

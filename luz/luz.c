@@ -1,6 +1,9 @@
 #include "luz.h"
 #include <GL/glut.h>
 
+/* Configuração das fontes de luz e dos materiais da cena. */
+
+/* Prepara iluminação fixa, materiais coloridos e o holofote do aquário. */
 void luz_inicializar(void) {
     /* Habilita iluminação, normalização e controle de materiais */
     glEnable(GL_LIGHTING);
@@ -8,10 +11,10 @@ void luz_inicializar(void) {
     glColorMaterial(GL_FRONT_AND_BACK, GL_AMBIENT_AND_DIFFUSE);
     glEnable(GL_NORMALIZE);
 
-    /* Força sempre interpolação suave (Gouraud / aproximação de Phong) */
+    /* Usa GL_SMOOTH para interpolar as cores dos vértices sobre as faces. */
     glShadeModel(GL_SMOOTH);
 
-    /* Configuração de reflexão especular Phong para superfícies e água */
+    /* Define brilho especular e expoente de reflexão padrão dos materiais. */
     GLfloat mat_especular[] = { 0.9f, 0.95f, 1.0f, 1.0f };
     GLfloat mat_brilho[]    = { 64.0f }; /* Expoente de brilho especular (Shininess) */
     glMaterialfv(GL_FRONT_AND_BACK, GL_SPECULAR, mat_especular);
@@ -45,11 +48,11 @@ void luz_inicializar(void) {
 }
 
 void luz_atualizar(const EstadoAquario *e) {
-    /* Posição da luz difusa/direcional */
+    /* Luz geral fixa acima e à frente do tanque. */
     GLfloat pos_luz0[] = { 8.0f, 14.0f, 8.0f, 1.0f };
     glLightfv(GL_LIGHT0, GL_POSITION, pos_luz0);
 
-    /* Controle e posicionamento do holofote */
+    /* Liga o holofote conforme o estado do jogo e aponta-o para baixo. */
     if (e->luz_spot_ativa) {
         glEnable(GL_LIGHT1);
 

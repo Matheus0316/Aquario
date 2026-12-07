@@ -2,6 +2,9 @@
 #include <GL/glut.h>
 #include <stdio.h>
 
+/* Desenha a interface 2D sobre a cena 3D usando coordenadas da janela. */
+
+/* Envia uma string à posição raster atual com a fonte bitmap do GLUT. */
 static void desenhar_texto_bitmap(float x, float y, const char *texto) {
     glRasterPos2f(x, y);
     while (*texto) {
@@ -10,8 +13,9 @@ static void desenhar_texto_bitmap(float x, float y, const char *texto) {
     }
 }
 
+/* Compõe o painel de estatísticas e restaura as matrizes/estados da cena. */
 void hud_desenhar(const EstadoAquario *e) {
-    /* 1. Salva atributos de renderização */
+    /* Salva os estados que serão alterados para não afetar a cena 3D. */
     glPushAttrib(GL_ENABLE_BIT | GL_COLOR_BUFFER_BIT);
     glDisable(GL_LIGHTING);
     glDisable(GL_DEPTH_TEST);
@@ -21,7 +25,7 @@ void hud_desenhar(const EstadoAquario *e) {
     glEnable(GL_BLEND);
     glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 
-    /* 2. Projeção Ortográfica 2D */
+    /* Usa projeção ortográfica: as coordenadas do HUD são pixels da janela. */
     glMatrixMode(GL_PROJECTION);
     glPushMatrix();
     glLoadIdentity();
@@ -31,11 +35,11 @@ void hud_desenhar(const EstadoAquario *e) {
     glPushMatrix();
     glLoadIdentity();
 
-    /* 3. Painel do Jogo no canto superior esquerdo */
+    /* Define a posição e o tamanho do painel no canto superior esquerdo. */
     float painel_x = 15.0f;
-    float painel_y = (float)e->altura_janela - 145.0f;
+    float painel_y = (float)e->altura_janela - 125.0f;
     float painel_largura = 330.0f;
-    float painel_altura = 130.0f;
+    float painel_altura = 110.0f;
 
     /* Fundo translúcido (GL_POLYGON) */
     glColor4f(0.03f, 0.10f, 0.20f, 0.80f);
@@ -66,29 +70,26 @@ void hud_desenhar(const EstadoAquario *e) {
     glEnd();
 
     glColor3f(0.02f, 0.12f, 0.18f);
-    desenhar_texto_bitmap(painel_x + 10.0f, painel_y + painel_altura - 15.0f, "AQUARIO 3D - JOGO DA COMIDA");
+    desenhar_texto_bitmap(painel_x + 10.0f, painel_y + painel_altura - 15.0f, "AQUARIO 3D");
 
     char buffer[128];
 
-    /* Placar de pontuação e estatísticas */
-    glColor3f(1.0f, 0.90f, 0.20f);
-    snprintf(buffer, sizeof(buffer), "PONTUACAO: %d", e->pontuacao);
-    desenhar_texto_bitmap(painel_x + 12.0f, painel_y + 82.0f, buffer);
-
+    /* Estatísticas sem exibir a pontuação */
     glColor3f(0.85f, 0.95f, 1.0f);
+    /* Formata os contadores de ração e o estado atual do holofote. */
     snprintf(buffer, sizeof(buffer), "Pegas: %d  |  Perdidas no Fundo: %d", e->racoes_pegas, e->racoes_perdidas);
-    desenhar_texto_bitmap(painel_x + 12.0f, painel_y + 62.0f, buffer);
+    desenhar_texto_bitmap(painel_x + 12.0f, painel_y + 75.0f, buffer);
 
     snprintf(buffer, sizeof(buffer), "Holofote (L): %s  |  Shading: Phong", e->luz_spot_ativa ? "ON" : "OFF");
-    desenhar_texto_bitmap(painel_x + 12.0f, painel_y + 42.0f, buffer);
+    desenhar_texto_bitmap(painel_x + 12.0f, painel_y + 55.0f, buffer);
 
     glColor3f(0.45f, 0.85f, 0.95f);
-    desenhar_texto_bitmap(painel_x + 12.0f, painel_y + 22.0f, "[ESPACO]: Soltar Racao do Topo!");
+    desenhar_texto_bitmap(painel_x + 12.0f, painel_y + 35.0f, "[ESPACO]: Soltar Racao do Topo!");
 
     glColor3f(0.60f, 0.75f, 0.85f);
-    desenhar_texto_bitmap(painel_x + 12.0f, painel_y + 7.0f, "Setas/W,X: Mover Peixe | A,D,R,F: Camera");
+    desenhar_texto_bitmap(painel_x + 12.0f, painel_y + 15.0f, "Setas/W,X: Mover Peixe | A,D,R,F: Camera");
 
-    /* 4. Restaura matrizes e atributos */
+    /* Retorna às matrizes e aos atributos usados para desenhar a cena 3D. */
     glMatrixMode(GL_PROJECTION);
     glPopMatrix();
     glMatrixMode(GL_MODELVIEW);
