@@ -2,7 +2,7 @@
 
 ## 1. O que o código faz
 
-O projeto é uma aplicação acadêmica em C que cria um aquário tridimensional interativo usando OpenGL, GLU e FreeGLUT. O cenário contém um peixe controlado pelo usuário, dois peixes que nadam automaticamente, algas animadas, bolhas, pedras e porções de ração. A água tem uma textura animada e o fundo do aquário tem textura procedural de areia.
+O projeto é uma aplicação em C que cria um aquário tridimensional interativo usando OpenGL, GLU e FreeGLUT. O cenário contém um peixe controlado pelo usuário, dois peixes que nadam automaticamente, algas animadas, bolhas, pedras e porções de ração. A água tem uma textura animada e o fundo do aquário tem textura procedural de areia.
 
 O usuário pode movimentar o peixe, soltar ração e tentar capturá-la. O programa contabiliza as porções capturadas e perdidas; a velocidade de queda aumenta conforme a pontuação. A câmera orbita o aquário e o holofote pode ser ligado ou desligado.
 
