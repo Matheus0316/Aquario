@@ -89,7 +89,7 @@ void hud_desenhar(const EstadoAquario *e) {
 
   glColor3f(0.60f, 0.75f, 0.85f);
   desenhar_texto_bitmap(painel_x + 12.0f, painel_y + 15.0f,
-                        "Setas/W,X: Mover Peixe | A,D,R,F: Camera");
+                        "Setas: Mover Peixe | A,D,R,F: Camera");
 
   /* Retorna às matrizes e aos atributos usados para desenhar a cena 3D. */
   glMatrixMode(GL_PROJECTION);
